@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch for Telegram-triggered x2bili update requests
+
+[Path]
+PathExists=__PROJECT_DIR__/data/.update_requested
+Unit=x2bili-update.service
+
+[Install]
+WantedBy=multi-user.target

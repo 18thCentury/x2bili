@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public Bilibili Android TV client constants (also used in upstream biliup)"
+paths = [
+    '''app/bili_auth\.py$''',
+    '''tests/test_bili_auth\.py$''',
+]
+regexes = [
+    '''4409e2ce8ffd12b8''',
+    '''59b43e04ad6965f34319062b478f83dd''',
+]

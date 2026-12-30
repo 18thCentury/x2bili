@@ -1,0 +1,11 @@
+[Unit]
+Description=Run x2bili full auto-update every Sunday at 04:00
+
+[Timer]
+OnCalendar=Sun *-*-* 04:00:00
+RandomizedDelaySec=15m
+Persistent=true
+Unit=x2bili-update-scheduled.service
+
+[Install]
+WantedBy=timers.target

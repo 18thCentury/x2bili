@@ -1,0 +1,22 @@
+services:
+  x2bili:
+    image: x2bili-x2bili:latest
+    build:
+      context: .
+      args:
+        BILIUP_VERSION: "${BILIUP_VERSION:-v1.5.1}"
+        PIP_CACHE_BUST: "${PIP_CACHE_BUST:-0}"
+        BUILD_TIME: "${BUILD_TIME:-unknown}"
+        HTTP_PROXY: "${HTTP_PROXY:-}"
+        HTTPS_PROXY: "${HTTPS_PROXY:-}"
+    container_name: x2bili
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data:Z
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,13 @@
+[Unit]
+Description=x2bili on-demand container and module updater
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PROJECT_DIR=__PROJECT_DIR__
+WorkingDirectory=__PROJECT_DIR__
+ExecStart=/usr/local/bin/x2bili-update
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=900
