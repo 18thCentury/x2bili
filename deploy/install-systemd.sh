@@ -9,7 +9,8 @@ chmod +x "${PROJECT_DIR}/scripts/update.sh" "${PROJECT_DIR}/scripts/deploy.sh"
 
 # Install updater and forced-command deploy entrypoints under /usr/local/bin so SELinux assigns bin_t
 install -m 0755 "${PROJECT_DIR}/scripts/update.sh" /usr/local/bin/x2bili-update
-install -m 0755 "${PROJECT_DIR}/scripts/deploy.sh" /usr/local/bin/x2bili-deploy
+sed "s|__PROJECT_DIR__|${PROJECT_DIR}|g" "${PROJECT_DIR}/scripts/deploy.sh" > /usr/local/bin/x2bili-deploy
+chmod 0755 /usr/local/bin/x2bili-deploy
 restorecon -v /usr/local/bin/x2bili-update /usr/local/bin/x2bili-deploy 2>/dev/null || true
 
 render_unit() {
